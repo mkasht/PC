@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+    --neon-green: #00ff66;
+    --neon-glow: rgba(0, 255, 102, 0.4);
+    --dark-green: #00a340;
+    --cyber-black: #080a0f;
+    --panel-bg: rgba(20, 24, 33, 0.75);
+    --panel-border: rgba(0, 255, 102, 0.15);
+    --text-main: #ffffff;
+    --text-muted: #8ed1a5;
+    --card-bg: rgba(13, 16, 23, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--cyber-black);
+    background-image: 
+        linear-gradient(rgba(0, 255, 102, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 102, 0.02) 1px, transparent 1px);
+    background-size: 30px 30px; /* Эффект цифровой координатной сетки на фоне */
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* НАВИГАЦИЯ (КИБЕР-ПАНЕЛЬ) */
+.navbar {
+    background: rgba(8, 10, 15, 0.85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--neon-green);
+    box-shadow: 0 5px 30px rgba(0, 255, 102, 0.1);
+    padding: 1.2rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--neon-green) !important;
+    text-shadow: 0 0 10px var(--neon-glow);
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    text-shadow: 0 0 20px var(--neon-green);
+    transform: tracking-wide;
+}
+
+.nav-link {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: #fff !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.6rem 1.4rem !important;
+    margin: 0 4px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+    color: var(--neon-green) !important;
+    border-color: var(--neon-green);
+    background: rgba(0, 255, 102, 0.05);
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+}
+
+/* КНОПКИ (ФУТУРИСТИЧНЫЙ ДИЗАЙН) */
+.btn {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 14px 28px;
+    border-radius: 0px; /* Полностью уходим от круглых кнопок к агрессивным квадратным */
+    clip-path: polygon(10% 0, 100% 0, 100% 75%, 90% 100%, 0 100%, 0 25%); /* Скошенные углы в стиле киберпанк */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: transparent;
+    color: var(--neon-green) !important;
+    border: 2px solid var(--neon-green);
+    box-shadow: inset 0 0 0px var(--neon-glow);
+}
+
+.btn-primary:hover {
+    background: var(--neon-green);
+    color: #000 !important;
+    box-shadow: 0 0 25px var(--neon-green);
+    transform: translateY(-2px);
+}
+
+.btn-outline-light {
+    border: 2px solid #fff;
+    color: #fff;
+    background: transparent;
+}
+
+.btn-outline-light:hover {
+    border-color: var(--neon-green);
+    background: rgba(0, 255, 102, 0.1);
+    color: var(--neon-green) !important;
+    box-shadow: 0 0 15px var(--neon-glow);
+}
+
+/* КАРТОЧКИ ТОВАРОВ ИЛИ УСЛУГ (ПОЛНЫЙ РЕДИЗАЙН) */
+.card {
+    border: 1px solid var(--panel-border);
+    border-radius: 0px; /* Перестраиваем форму */
+    background: var(--card-bg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Верхняя неоновая полоска над каждой карточкой */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--neon-green);
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.2);
+    transform: translateY(-5px);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card-img-top {
+    height: 260px;
+    object-fit: contain;
+    padding: 20px;
+    background: rgba(5, 7, 10, 0.8);
+    border-bottom: 1px solid var(--panel-border);
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.02);
+}
+
+.card-body {
+    padding: 25px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 255, 102, 0.02));
+}
+
+.card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.card-text {
+    font-family: 'Share Tech Mono', monospace; /* Текстовые данные/цены как в терминале */
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--neon-green);
+    text-shadow: 0 0 5px rgba(0, 255, 102, 0.3);
+    margin-bottom: 15px;
+}
+
+/* ФУТУРИСТИЧЕСКИЙ СЛАЙДЕР / КАРУСЕЛЬ */
+.carousel {
+    margin-bottom: 4rem;
+}
+
+.carousel-inner {
+    border-radius: 0px;
+    border: 2px solid var(--panel-border);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.carousel-item {
+    height: 500px;
+    background-color: #000;
+}
+
+.carousel-item img {
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5) contrast(1.15) grayscale(0.2);
+    transition: transform 0.8s ease;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background: rgba(20, 24, 33, 0.9);
+    border: 1px solid var(--neon-green);
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 1;
+}
+
+.carousel-control-prev { left: 20px; }
+.carousel-control-next { right: 20px; }
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background: var(--neon-green);
+    box-shadow: 0 0 15px var(--neon-green);
+}
+
+.carousel-control-prev:hover .carousel-control-prev-icon,
+.carousel-control-next:hover .carousel-control-next-icon {
+    filter: invert(1);
+}
+
+/* ИНПУТЫ И ФОРМЫ (КАК В ТЕРМИНАЛАХ АЙТИ-СИСТЕМ) */
+.form-control,
+.form-select {
+    border: 1px solid var(--panel-border);
+    background-color: rgba(10, 12, 18, 0.9) !important;
+    color: #fff !important;
+    border-radius: 0px;
+    padding: 16px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+    outline: none;
+}
+
+.form-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+/* Системные валидационные сообщения */
+.invalid-feedback {
+    font-family: 'Share Tech Mono', monospace;
+    color: #ff3b3b !important;
+    text-shadow: 0 0 5px rgba(255, 59, 59, 0.3);
+}
+.is-invalid {
+    border-color: #ff3b3b !important;
+}
+
+/* СЕТКА И КАРКАС */
+.container {
+    max-width: 1360px;
+    padding: 0 25px;
+}
+
+.py-5 { padding: 4.5rem 0 !important; }
+.mb-5 { margin-bottom: 4.5rem !important; }
+
+/* КИБЕР-ЗАГОЛОВКИ С ИНДИКАТОРОМ ОБНОВЛЕНИЯ */
+h2, h3, h4, h5 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2.5rem;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: ' //';
+    color: var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-glow);
+}
+
+/* СТРУКТУРНЫЕ ПРАВИЛА УДЕРЖАНИЯ ФУТЕРА (НЕ ИЗМЕНЯТЬ) */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main, .container {
+    flex: 1 0 auto;
+}
+
+/* СТИЛИЗАЦИЯ НОВОГО ФУТЕРА */
+footer {
+    margin-top: auto;
+    background: #05070a;
+    border-top: 3px solid var(--neon-green);
+    color: var(--text-muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    padding: 3rem 0;
+    letter-spacing: 1px;
+    text-align: center;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* ЛИЧНЫЙ КАБИНЕТ / ЛЕЙАУТ КАРТОЧЕК ПРОФИЛЯ */
+.profile-section h2::after {
+    content: ' //';
+    color: var(--neon-green);
+}
+
+.profile-section .card {
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.profile-section .card-title {
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+}
+
+/* Переопределение глобальных системных классов Laravel / Bootstrap */
+.bg-primary {
+    background: var(--neon-green) !important;
+    color: #000 !important;
+}
+
+.bg-dark {
+    background: var(--cyber-black) !important;
+}
+
+/* Адаптивность для мобильных систем */
+@media (max-width: 768px) {
+    .carousel-item {
+        height: 350px;
+    }
+    .card-img-top {
+        height: 220px;
+    }
+    h2 {
+        font-size: 1.7rem;
+    }
+    .btn {
+        padding: 12px 20px;
+    }
+}
+
+/* ==========================================================================
+   КИБЕР-ФИКС ДЛЯ СТРАНИЦ АВТОРИЗАЦИИ, РЕГИСТРАЦИИ И ВВОДА ДАННЫХ 
+   ========================================================================== */
+
+/* Оформляем контейнеры форм под темную тему */
+.card {
+    background-color: #0c1017 !important;
+    border: 2px solid rgba(0, 255, 102, 0.3) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.1) !important;
+}
+
+/* Заголовки "Авторизация" / "Регистрация" */
+.card-header {
+    background-color: #05070a !important;
+    color: #00ff66 !important;
+    font-family: 'Courier New', monospace !important;
+    font-weight: bold !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(0, 255, 102, 0.3) !important;
+}
+
+/* Перекрашиваем все тексты, подписи полей и формы внутри карточек в белый */
+.card-body, 
+.card-body label, 
+.card-body form, 
+.col-form-label,
+.form-check-label {
+    color: #ffffff !important;
+}
+
+/* Текстовые поля (инпуты) - делаем их темно-серыми с ярко-зеленой рамкой */
+.card-body .form-control {
+    background-color: #05070a !important;
+    border: 1px solid rgba(0, 255, 102, 0.4) !important;
+    color: #ffffff !important;
+    font-family: 'Courier New', monospace;
+}
+
+/* Стиль полей при клике (фокусе) */
+.card-body .form-control:focus {
+    border-color: #00ff66 !important;
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.5) !important;
+}
+
+/* Ссылки (например, "Забыли пароль?") */
+.card-body .btn-link {
+    color: #00ff66 !important;
+    font-family: 'Courier New', monospace;
+    text-decoration: none !important;
+}
+.card-body .btn-link:hover {
+    text-shadow: 0 0 5px #00ff66;
+}
